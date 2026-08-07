@@ -1,0 +1,25 @@
+{
+  "skill_name": "mobile-design",
+  "evals": [
+    {
+      "id": 0,
+      "name": "port-dashboard-to-expo",
+      "prompt": "Tenho esse painel em Next.js e preciso da versão mobile dele em React Native (Expo). Quero que o app tenha a mesma cara do site — mesmas cores, mesma fonte, mesmo jeitão. Pode montar as telas?",
+      "expected_output": "A token sheet with the oklch values converted to hex (light and dark), Uniwind or NativeWind v5 chosen because the repo is Tailwind v4 (NOT NativeWind v4), a navigation model with 3-5 tabs distilled from the 6-item sidebar, ASCII wireframes shown before any code, the 4-column stat grid restacked, the hover-revealed timestamps made always-visible, and screens built from the token sheet.",
+      "files": ["fixtures/tw4-shadcn-app/"]
+    },
+    {
+      "id": 1,
+      "name": "fix-broken-mobile-checkout",
+      "prompt": "esse checkout ta uma bosta no celular, os clientes reclamam que a tela pula quando clica no campo e que o botao de confirmar some. da uma olhada e arruma pra mobile",
+      "expected_output": "Diagnoses the 13px inputs causing iOS zoom (the 'tela pula'), height:100vh cutting off the bottom (the disappearing CTA), the 3-column payment row, sub-44px nav links and the hover-only nav underline. Fixes with dvh/svh, 16px input floor, single-column stacking, a sticky bottom CTA with env(safe-area-inset-bottom), viewport-fit=cover, and hover gated behind @media (hover: hover). Keeps the existing serif/paper identity rather than restyling it.",
+      "files": ["fixtures/legacy-responsive/"]
+    },
+    {
+      "id": 2,
+      "name": "orders-table-to-mobile",
+      "prompt": "preciso dessa tabela de pedidos funcionando no celular. tem 9 colunas e no telefone fica ilegivel. o pessoal do suporte usa muito isso no celular pra achar um pedido especifico e marcar como enviado",
+      "expected_output": "Recognizes from 'achar um pedido específico' that the task is lookup, not cross-row comparison, and therefore chooses a card-per-order stack with labeled values over horizontal scroll — stating that reason. Prioritizes which of the 9 columns survive, moves row actions to swipe or long-press instead of a hover-adjacent dropdown, keeps bulk 'marcar como enviado' reachable, and puts the primary action in the bottom third with >=44px targets."
+    }
+  ]
+}
